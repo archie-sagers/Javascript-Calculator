@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script type="text/javascript">
+// define required variables
+var number1 = 0;
+var number2 = 0;
+var counter = 0;
+const numbers = [];
+const ops = [];
+
+// update the output field
+function typeKey(symbol) {
+	if (symbol == "C") {
+		document.getElementById("output").value = "";
+		} else {
+	document.getElementById("output").value += symbol;
+	}
+}
+// Function adds a number to the numbers and operators (ops) list
+function get_number1(operator) {
+	numbers.push(parseInt(document.getElementById("output").value));
+	ops.push(operator);
+	document.getElementById("output").value = "";
+}
+
+// Code to perform different operations
+function addition(number1, number2) {
+	var number3 = number1 + number2;
+	numbers.shift();
+	numbers.shift();
+	numbers.unshift(number3);
+}
+
+function subtraction(number1, number2) {
+	var number3 = number1 - number2;
+	numbers.shift();
+	numbers.shift();
+	numbers.unshift(number3);
+}
+
+function division(number1, number2) {
+	var number3 = number1 / number2;
+	numbers.shift();
+	numbers.shift();
+	numbers.unshift(number3);
+}
+
+function multiplication(number1, number2) {
+	var number3 = Math.pow(number1, number2);
+	numbers.shift();
+	numbers.shift();
+	numbers.unshift(number3);
+}
+
+function power(number1, number2) {
+	var number3 = number1 ** number2;
+	numbers.shift();
+	numbers.shift();
+	numbers.unshift(number3);
+}
+
+function square_root(number1) {
+	var number3 = Math.sqrt(number1);
+	numbers.shift();
+	numbers.unshift(number3);
+}
+
+function equals(){
+	// Add the final number to the list
+	numbers.push(parseInt(document.getElementById("output").value));
+	document.getElementById("output").value = "";
+	// For loop for each operator stored in the ops list
+	for (const x of ops){ 
+		// Square root operator conditional statement
+		if (x == "_") {
+			square_root(parseInt(numbers[counter]));
+			document.getElementById("output").value = parseInt(numbers);
+			numbers.length = 0;
+			ops.length = 0;
+			break
+		}
+		number1 = parseInt(numbers[counter]);
+		number2 = parseInt(numbers[counter+1]);
+		if (x == "+") {
+			addition(number1, number2);
+		} else if (x == "-") {
+			subtraction(number1, number2);
+		} else if (x == "/") {
+			division(number1, number2);
+		} else if (x == "*") {
+			multiplication(number1, number2);
+		} else if (x == "^") {
+			power(number1, number2);
+		} 
+	document.getElementById("output").value = parseInt(numbers);
+	// Resets the list once only one number is left
+	if (numbers.length <= 1){
+		numbers.length = 0;
+		ops.length = 0;
+	}
+}
+}
+
+</script>
+</head>
+<body>
+<h2>A Javascript calculator</h2>
+	<p>	
+		<label>Output: </label>
+		<input type="text" id="output" length=20 value="">&nbsp;
+		<button id="C" onclick="typeKey('C')">C</button>
+	</p>
+	<p><label>Operations: </label>
+		<div>
+			<span><button id="plus" onclick="get_number1('+')">+</button></span>
+			<span><button id="minus" onclick="get_number1('-')">-</button></span>
+			<span><button id="div" onclick="get_number1('/')">/</button></span>
+			<span><button id="mult" onclick="get_number1('*')">*</button></span>
+			<span><button id="pow" onclick="get_number1('^')">^</button></span>
+			<span><button id="sqrt" onclick="get_number1('_')">square root</button></span>
+			<span><button id="exec" onclick= "equals()">=</button></span>
+		</div>
+	</p>
+	<p><label>Inputs: </label>
+		<div>
+			<span><button id="1" onclick=typeKey(1)>1</button></span>
+			<span><button id="2" onclick=typeKey(2)>2</button></span>
+			<span><button id="3" onclick=typeKey(3)>3</button></span>
+		</div>
+		<div>
+			<span><button id="4" onclick=typeKey(4)>4</button></span>
+			<span><button id="5" onclick=typeKey(5)>5</button></span>
+			<span><button id="6" onclick=typeKey(6)>6</button></span>
+		</div>
+		<div>
+			<span><button id="7" onclick=typeKey(7)>7</button></span>
+			<span><button id="8" onclick=typeKey(8)>8</button></span>
+			<span><button id="9" onclick=typeKey(9)>9</button></span>
+		</div>
+		<div>
+			<span><button id="0" onclick=typeKey(0)>0</button></span>
+		</div>
+	</p>
+</body>
+</html>
